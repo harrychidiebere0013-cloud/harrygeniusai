@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>HarryGenius AI</title>
+
+<style>
+/* GENERAL */
+body{
+    margin:0;
+    font-family: Arial, sans-serif;
+    background:#0b1f3a;
+    color:white;
+}
+
+/* HEADER */
+header{
+    text-align:center;
+    padding:12px;
+    background:#08162b;
+}
+
+/* LOGO */
+.logo{
+    width:65px;
+    height:65px;
+    background:gold;
+    color:black;
+    font-weight:bold;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    border-radius:50%;
+    margin:auto;
+    font-size:20px;
+}
+
+/* NAV */
+nav{
+    display:flex;
+    justify-content:center;
+    gap:15px;
+    padding:8px;
+    background:#08162b;
+}
+
+nav a{
+    color:gold;
+    text-decoration:none;
+    font-size:14px;
+}
+
+/* SECTION */
+section{
+    padding:12px;
+    text-align:center;
+}
+
+/* INPUT */
+input, textarea{
+    width:90%;
+    padding:10px;
+    margin-top:6px;
+    border:none;
+    border-radius:5px;
+}
+
+/* BUTTON */
+button{
+    margin-top:8px;
+    padding:10px 15px;
+    background:gold;
+    color:black;
+    border:none;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+/* OUTPUT */
+.output{
+    margin-top:10px;
+    background:#142c4c;
+    padding:10px;
+    border-radius:5px;
+}
+
+/* IMAGE */
+img{
+    width:90%;
+    max-width:280px;
+    border-radius:10px;
+    margin-top:10px;
+    filter: sepia(1) saturate(5);
+}
+
+/* FOOTER */
+footer{
+    text-align:center;
+    padding:10px;
+    background:#08162b;
+    font-size:12px;
+}
+</style>
+
+</head>
+
+<body>
+
+<header>
+    <div class="logo">HG</div>
+    <h2>HarryGenius AI</h2>
+    <p>Smart Learning Assistant</p>
+</header>
+
+<nav>
+    <a href="#">Home</a>
+    <a href="#">Tutor</a>
+    <a href="#">Notes</a>
+    <a href="#">Quiz</a>
+</nav>
+
+<section>
+    <h3>Welcome</h3>
+    <p>Learn faster using AI-powered tools.</p>
+
+    <img src="https://images.unsplash.com/photo-1677442136019-21780ecad995">
+</section>
+
+<section>
+    <h3>Ask AI Tutor</h3>
+
+    <input id="question" placeholder="Ask a question">
+    <button onclick="askAI()">Ask AI</button>
+
+    <div id="aiResponse" class="output"></div>
+</section>
+
+<section>
+    <h3>Summarize Notes</h3>
+
+    <textarea id="notes" placeholder="Paste your notes"></textarea>
+    <button onclick="summarizeNotes()">Summarize</button>
+
+    <div id="summary" class="output"></div>
+</section>
+
+<section>
+    <h3>Generate Quiz</h3>
+
+    <input id="quizTopic" placeholder="Enter topic">
+    <button onclick="generateQuiz()">Generate</button>
+
+    <div id="quiz" class="output"></div>
+</section>
+
+<footer>
+    <p>© 2026 HarryGenius AI</p>
+</footer>
+
+<script>
+// AI FUNCTION
+function askAI(){
+    let q = document.getElementById("question").value;
+    let res = document.getElementById("aiResponse");
+
+    if(q === ""){
+        res.innerHTML = "Please enter a question";
+        return;
+    }
+
+    res.innerHTML = "Thinking...";
+
+    setTimeout(()=>{
+        res.innerHTML = "Answer: " + q + " is explained in a simple way for students.";
+    },1000);
+}
+
+// SUMMARIZER
+function summarizeNotes(){
+    let notes = document.getElementById("notes").value;
+    let out = document.getElementById("summary");
+
+    if(notes === ""){
+        out.innerHTML = "Paste notes first";
+        return;
+    }
+
+    out.innerHTML = notes.substring(0,120) + "...";
+}
+
+// QUIZ
+function generateQuiz(){
+    let topic = document.getElementById("quizTopic").value;
+    let out = document.getElementById("quiz");
+
+    if(topic === ""){
+        out.innerHTML = "Enter topic";
+        return;
+    }
+
+    out.innerHTML =
+    "1. What is " + topic + "?<br>" +
+    "2. Explain " + topic + "<br>" +
+    "3. Importance of " + topic;
+}
+</script>
+
+</body>
+</html>
